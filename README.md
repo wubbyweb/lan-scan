@@ -1,55 +1,78 @@
-# LAN Device Scanner & Dashboard
+# LAN Scanner Dashboard
 
-A lightweight network security tool that scans your local network, identifies connected devices, and checks for potential security vulnerabilities.
+A premium, full-stack network security dashboard that scans your local network, identifies all connected devices (computers, phones, IoT, etc.), and analyzes them for security vulnerabilities.
+
+![Dashboard Preview](https://raw.githubusercontent.com/username/lan-scan-tree/main/preview.png) *(Placeholder)*
 
 ## Features
-- **Network Discovery**: Automatically detects active devices on your local network.
-- **Device Fingerprinting**: Categorizes devices (Router, Windows, Linux, Database) based on open ports.
-- **Security Auditing**: Flags devices as "Vulnerable" if risky services like Telnet, FTP, or SMB are exposed.
-- **Web Dashboard**: Real-time interface to view results and trigger new scans.
+
+- **Device Discovery:** Uses ARP and ICMP sweeps to find every IP-connected device on your subnet.
+- **Fingerprinting:** Identifies device types (Router, Phone, PC, Printer, etc.) and manufacturers using MAC OUI databases and service discovery.
+- **Security Analysis:** Scans 30+ common ports and flags critical vulnerabilities like:
+    - Unencrypted services (Telnet, FTP, HTTP)
+    - Exposed databases (MySQL, MSSQL)
+    - Remote access risks (RDP, VNC, SMB)
+    - IoT protocol exposures (MQTT, UPnP)
+- **Interactive Dashboard:** Premium dark-mode UI with glassmorphism, real-time scanning radar, device filtering, and detailed security reports.
 
 ## Prerequisites
+
 - **Python 3.12+**
-- (Optional) **Root/Administrator privileges**: Recommended for faster ARP-based scanning via Scapy. If run without root, the scanner automatically falls back to a socket-based port scan.
+- **Node.js 22+**
+- **Sudo Privileges:** Required for certain raw-socket network scanning operations (especially ARP discovery).
 
 ## Installation
 
-1. Clone or navigate to the project directory:
+1. **Clone the repository:**
    ```bash
-   cd lan-scan
+   git clone <repository-url>
+   cd lan-scan-tree
    ```
 
-2. Install the required dependencies:
+2. **Install Python dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
 
-## Usage
+3. **Install Frontend dependencies:**
+   ```bash
+   npm install
+   ```
 
-### 1. Run the Dashboard (Recommended)
-Start the FastAPI server to access the web interface:
+## Running the Application
+
+You need to run both the backend API and the frontend development server.
+
+### 1. Start the Backend (API)
 ```bash
-python3 main.py
+# From the project root
+python3 server.py
 ```
-Open your browser and go to: **[http://localhost:8000](http://localhost:8000)**
+The API will be available at `http://localhost:8099`.
 
-### 2. Run the Scanner Standalone
-If you only want to perform a scan and see the results in the terminal:
+### 2. Start the Frontend
 ```bash
-python3 scanner.py
+# In a new terminal
+npm run dev
 ```
-This will generate or update `scan_results.json`.
+The dashboard will be available at `http://localhost:5173`.
 
-## How the Protection Check Works
-The scanner evaluates "adequate protection" by checking for the following risky open ports:
-- **21 (FTP)** & **23 (Telnet)**: Unencrypted protocols.
-- **445 (SMB)** & **135/139 (RPC/NetBIOS)**: Common targets for network-based attacks.
-- **3389 (RDP)** & **5900 (VNC)**: Remote desktop services that should not be exposed.
+## Security Rules Analyzed
 
-If any of these ports are open, the device is flagged as **Vulnerable** on the dashboard.
+| Severity | Finding | Description |
+|---|---|---|
+| 🔴 **Critical** | Telnet / FTP | Plaintext credentials exposure |
+| 🟠 **High** | SMB (445) | Vulnerable to EternalBlue/WannaCry |
+| 🟠 **High** | RDP / VNC | High-risk remote desktop exposure |
+| 🟡 **Medium** | HTTP Only | No encryption for management panels |
+| 🟡 **Medium** | Unencrypted MQTT | IoT data leakage |
 
-## File Structure
-- `main.py`: The FastAPI web server and Dashboard UI.
-- `scanner.py`: The multi-threaded network scanning engine.
-- `requirements.txt`: Project dependencies.
-- `scan_results.json`: Cached scan data.
+## Tech Stack
+
+- **Backend:** Python, FastAPI, Scapy, Uvicorn
+- **Frontend:** Vanilla JS, Vite, CSS3 (Custom Design System)
+- **Aesthetics:** Glassmorphism, CSS Gradients, Micro-animations
+
+## Disclaimer
+
+*This tool is for educational and authorized security auditing purposes only. Only scan networks you own or have explicit permission to audit.*

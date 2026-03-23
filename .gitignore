@@ -1,0 +1,23 @@
+# Dependency directories
+node_modules/
+venv/
+.venv/
+env/
+dist/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Application logs
+*.log
+backend.log
+frontend.log
+
+# OS generated
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
